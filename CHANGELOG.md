@@ -1,6 +1,15 @@
+## Unreleased
+
+### Changed
+
+- Token budget (ADR 012): only critical rules stay `alwaysApply: true`. `finish-the-task`, `output-folder`, and craft rules are Agent decides. Help catalogs include a Token budget section.
 # Changelog
 
 ## [Unreleased]
+
+### Changed
+
+- A missing input no longer stops the task. The plugin reads the project and creates that input from the request and its practice, in the same turn.
 
 ### Added
 

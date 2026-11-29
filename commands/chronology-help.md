@@ -28,8 +28,11 @@ Keep the section headings, in this order: Plugin, Commands, Skills, Rules, then 
 
 ## Rules
 
-- [**output-folder**](https://github.com/ADRenaline-Suite/plugin-chronology/blob/main/rules/output-folder.mdc) — Every file goes in `adrenaline/chronology/` (or in `outputDirs["plugin-chronology"]` of `.cursor/adrenaline.json`). One file per window lives in the person's folder, and that folder has its own number.
-- [**chronology-note**](https://github.com/ADRenaline-Suite/plugin-chronology/blob/main/rules/chronology-note.mdc) — The note is written in the same turn when work landed or a result was reached. In Cursor the hook writes it, and the reply stays on the request.
+
+- [**output-folder**](https://github.com/ADRenaline-Suite/plugin-chronology/blob/main/rules/output-folder.mdc) — Agent decides. Every file goes in `adrenaline/chronology/` (or outputDirs["plugin-chronology"] in .cursor/adrenaline.json).
+- [**finish-the-task**](https://github.com/ADRenaline-Suite/plugin-chronology/blob/main/rules/finish-the-task.mdc) — Agent decides. Finish the task. A missing input is created from the project and the practice. Plugins do not stop each other.
+
+- [**chronology-note**](https://github.com/ADRenaline-Suite/plugin-chronology/blob/main/rules/chronology-note.mdc) — Agent decides. The note is written in the same turn when work landed or a result was reached. In Cursor the hook writes it, and the reply stays on the request.
 
 ## Agents
 
@@ -44,6 +47,13 @@ Keep the section headings, in this order: Plugin, Commands, Skills, Rules, then 
 - [**stop**](https://github.com/ADRenaline-Suite/plugin-chronology/blob/main/hooks/cursor-hooks.json) — Cursor: stays quiet. It does not send a follow-up.
 - [**sessionEnd**](https://github.com/ADRenaline-Suite/plugin-chronology/blob/main/hooks/cursor-hooks.json) — Cursor: appends `Closed:` to the note of this window. It does not write the paragraph.
 - [**SessionStart**](https://github.com/ADRenaline-Suite/plugin-chronology/blob/main/hooks/claude-hooks.json) — Claude Code: passes the window id. The close stamp does not run there. The portable write is `/chronology-note`.
+
+## Token budget
+
+- **FIXED-TAX** — This plugin: `0` tokens from `alwaysApply: true` rules (unless noted below). Suite target: under ~1500 tokens/turn across installed plugins. See `adrenaline/software-architect/012-adr-presupuesto-contexto-tokens.md`.
+- Rules listed above are **Agent decides** (`alwaysApply: false`) unless a line says **Always**.
+- **⚠️ HEAVY** — Prefer a dedicated chat for large references or multi-file design/architecture/context refreshes. Do not mix with unrelated implementation.
+- Skills and subagents do not inject their full body every turn; cost appears when they are used.
 
 ## Output
 

@@ -1,0 +1,10 @@
+---
+description: Finish the task the person asked for. Missing inputs are filled from the project; do not invent sibling artifacts.
+alwaysApply: false
+---
+
+# Finish the task
+
+Deliver what was asked in this turn. Use the project and this plugin's practice. Do not stop to ask for a sketch, mock, handoff, use case, copy file, or accessibility note.
+
+Do not produce those files unless the person asked for them. Do not answer with only "Missing:" and a prompt. Leave a blank only for a fact that cannot exist yet (unrun measurement, unnamed cost, confirm phrase for a remote write). Do not invent a secret.

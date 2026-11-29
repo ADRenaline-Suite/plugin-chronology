@@ -35,6 +35,10 @@ ADRenaline chronology: skipped, missing git user.name.
 
 When the note would have ridden on another task, add no line.
 
+## Finish the task
+
+Deliver what was asked. Fill missing facts from the project and this skill's practice. Do not invent wireframes, mocks, handoffs, use cases, copy files, or accessibility notes unless the person asked for them. Do not stop with only a Missing list.
+
 ## Delivery
 
 The folder is `adrenaline/chronology/` at the project root. If `.cursor/adrenaline.json` has `outputDirs["plugin-chronology"]` set to a relative path, without `..` and not absolute, use that path. If the file, the key, or a valid path is missing, use `adrenaline/chronology/`. If `adrenaline/chronology/` does not exist yet and `chronology/` at the project root already has this plugin's `ORIGIN.json` or `STATUS.md`, keep writing there. The writer creates the folder if it does not exist, and does not write outside it. The reply does not name the folder.
@@ -80,7 +84,7 @@ On `stop`, if this window changed a file and no note exists yet, the hook writes
 
 ## Done
 
-Before you close, evaluate this list and the `## Done` list in the reference for this situation. A command fixes the situation: use the reference that command names. Every item is true, or you fix the delivery in this turn. Do not leave a file that fails an item. Do not mark it `accepted` while an item fails. A template the reference names is applied and recorded under Assumed; the delivery uses the state that reference names. A prerequisite that still stops the delivery is not a failed list: follow "When a prerequisite is missing" and write no files for that piece.
+Before you close, evaluate this list and the `## Done` list in the reference for this situation. A command fixes the situation: use the reference that command names. Every item is true, or you fix the delivery in this turn. Do not leave a file that fails an item. Do not mark it `accepted` while an item fails. A template the reference names is applied and recorded under Assumed; the delivery uses the state that reference names. A missing input is written from what was read and from the request, then the piece continues.
 
 - The only file this skill adds is the chronology note, or it adds nothing when the turn did not change the project and did not reach a result.
 - Files are only in the output folder, named as Delivery says. `<NNN>` is not reused inside that person's folder. `STATUS.md` matches the files and the state this situation allows.
